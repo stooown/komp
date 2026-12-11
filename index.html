@@ -1,0 +1,702 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEON TECH | Premium Store</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --bg:#080711;
+ --card:#151222;
+ --purple:#a855f7;
+ --pink:#e879f9;
+ --white:#fff;
+ --muted:#a49bb7;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ background:var(--bg);
+ color:white;
+ font-family:Inter,sans-serif;
+ overflow-x:hidden;
+ cursor:none;
+}
+button,a{cursor:none}
+body:before{
+ content:"";position:fixed;inset:0;z-index:-2;
+ background:
+ radial-gradient(ellipse at 15% 15%,#7929a933,transparent 40%),
+ radial-gradient(ellipse at 85% 55%,#a020e522,transparent 40%),
+ radial-gradient(ellipse at 50% 100%,#7020b322,transparent 45%);
+}
+body:after{
+ content:"";position:fixed;inset:0;z-index:-1;
+ pointer-events:none;opacity:.12;
+ background-image:
+ linear-gradient(#ffffff18 1px,transparent 1px),
+ linear-gradient(90deg,#ffffff18 1px,transparent 1px);
+ background-size:55px 55px;
+}
+
+/* CURSOR */
+#cursor{
+ position:fixed;width:12px;height:12px;
+ background:#f0abfc;border-radius:50%;
+ box-shadow:0 0 15px #e879f9,0 0 35px #a855f7;
+ pointer-events:none;z-index:99999;
+ transform:translate(-50%,-50%);
+}
+#ring{
+ position:fixed;width:38px;height:38px;
+ border:1px solid #d879ff;border-radius:50%;
+ pointer-events:none;z-index:99998;
+ transform:translate(-50%,-50%);
+ transition:width .25s,height .25s;
+}
+body.hovering #ring{width:65px;height:65px}
+.trail{
+ position:fixed;width:5px;height:5px;
+ background:#e879f9;border-radius:50%;
+ pointer-events:none;z-index:99990;
+ animation:trail .7s forwards;
+}
+@keyframes trail{
+ to{opacity:0;transform:scale(0) translateY(-25px)}
+}
+
+/* HEADER */
+header{
+ position:fixed;top:0;left:0;width:100%;height:78px;
+ padding:0 7%;display:flex;align-items:center;
+ justify-content:space-between;z-index:1000;
+ background:#080711d9;backdrop-filter:blur(20px);
+ border-bottom:1px solid #ffffff15;
+}
+.logo{
+ font-family:Orbitron;font-size:23px;
+ font-weight:900;letter-spacing:2px;
+ text-decoration:none;color:white;
+}
+.logo span{color:#d879ff}
+nav{display:flex;gap:28px}
+nav a{
+ color:#c7bfd4;text-decoration:none;
+ font-size:13px;transition:.3s;
+}
+nav a:hover{color:#e879f9}
+.cart-btn,.menu-btn{
+ padding:12px 17px;border-radius:11px;
+ border:1px solid #a855f766;
+ background:#a855f722;color:white;
+}
+.menu-btn{display:none}
+
+/* HERO */
+.hero{
+ min-height:720px;padding:145px 8% 70px;
+ display:grid;grid-template-columns:1fr 1fr;
+ align-items:center;gap:30px;
+}
+.tag{
+ display:inline-block;padding:10px 16px;
+ border:1px solid #a855f766;
+ background:#a855f71c;color:#e9a5ff;
+ border-radius:30px;font-size:11px;
+ letter-spacing:2px;margin-bottom:25px;
+}
+.hero h1{
+ font-family:Orbitron;
+ font-size:clamp(37px,5.5vw,72px);
+ line-height:1.2;margin-bottom:22px;
+}
+.gradient{
+ background:linear-gradient(90deg,#c084fc,#f0abfc,#a78bfa);
+ -webkit-background-clip:text;color:transparent;
+}
+.hero p{
+ color:var(--muted);max-width:480px;
+ line-height:1.9;font-size:14px;
+}
+.hero-buttons{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap}
+.primary,.secondary{
+ padding:16px 24px;border-radius:12px;
+ text-decoration:none;font-weight:700;font-size:13px;
+ transition:.3s;
+}
+.primary{
+ background:linear-gradient(110deg,#9333ea,#c026d3);
+ color:white;box-shadow:0 0 25px #a855f744;
+}
+.primary:hover{transform:translateY(-5px);box-shadow:0 0 40px #a855f799}
+.secondary{border:1px solid #ffffff40;color:white}
+.secondary:hover{border-color:#e879f9;color:#e879f9}
+
+/* ANIMATED LOGO */
+.logo-scene{
+ height:460px;position:relative;
+ display:flex;align-items:center;justify-content:center;
+ perspective:1000px;overflow:visible;
+}
+.logo-aura{
+ position:absolute;width:240px;height:240px;
+ border-radius:50%;
+ background:#9d35f7;filter:blur(100px);
+ opacity:.38;transition:.4s;
+}
+.logo-ring{
+ position:absolute;width:340px;height:340px;
+ border:1px solid #b65aff44;
+ border-radius:50%;
+ animation:orbit 16s linear infinite;
+}
+.logo-ring:before,.logo-ring:after{
+ content:"";position:absolute;width:11px;height:11px;
+ border-radius:50%;background:#f0abfc;
+ box-shadow:0 0 20px #e879f9;
+}
+.logo-ring:before{top:30px;left:60px}
+.logo-ring:after{bottom:40px;right:45px}
+@keyframes orbit{to{transform:rotate(360deg)}}
+
+.brand-logo{
+ position:relative;z-index:3;
+ width:260px;height:260px;
+ display:flex;align-items:center;justify-content:center;
+ transform-style:preserve-3d;
+ animation:logoFloat 4s ease-in-out infinite;
+ transition:filter .4s;
+}
+@keyframes logoFloat{
+ 0%,100%{transform:translateY(0) rotateY(-8deg)}
+ 50%{transform:translateY(-15px) rotateY(8deg)}
+}
+.logo-core{
+ position:absolute;width:210px;height:210px;
+ border-radius:35px;
+ background:linear-gradient(145deg,#3c126d,#160d2c);
+ border:2px solid #c084fc;
+ box-shadow:
+ 0 0 20px #a855f7,
+ 0 0 55px #a855f766,
+ inset 0 0 40px #9333ea55;
+ display:flex;align-items:center;justify-content:center;
+ flex-direction:column;
+}
+.logo-symbol{
+ font-family:Orbitron;font-size:83px;
+ font-weight:900;line-height:1;
+ background:linear-gradient(135deg,#fff,#d879ff,#9333ea);
+ -webkit-background-clip:text;color:transparent;
+ text-shadow:0 0 30px #c084fc66;
+}
+.logo-name{
+ font-family:Orbitron;font-weight:800;
+ font-size:16px;letter-spacing:4px;
+ color:white;margin-top:15px;
+}
+.logo-name span{color:#e879f9}
+.logo-caption{
+ font-size:8px;letter-spacing:4px;
+ color:#c8a5e9;margin-top:8px;
+}
+
+/* LOGO PARTICLES */
+.particle{
+ position:absolute;z-index:5;
+ width:12px;height:12px;
+ border-radius:3px;
+ background:linear-gradient(135deg,#f0abfc,#9333ea);
+ box-shadow:0 0 15px #c084fc;
+ opacity:0;pointer-events:none;
+ transition:transform .75s cubic-bezier(.2,.8,.2,1),opacity .3s;
+}
+.logo-scene.explode .particle{opacity:1}
+.logo-scene.explode .logo-core{
+ transform:scale(.82) rotateX(15deg);
+ filter:brightness(1.5);
+ box-shadow:0 0 60px #d879ff;
+}
+.logo-scene.explode .logo-aura{
+ opacity:.8;transform:scale(1.6);
+}
+.logo-scene.explode .brand-logo{
+ animation:none;
+}
+.logo-scene.explode .logo-ring{
+ animation-duration:4s;
+}
+
+/* STATS */
+.stats{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:15px;padding:0 8% 75px;
+}
+.stat{
+ text-align:center;padding:25px;
+ background:#ffffff07;border:1px solid #ffffff15;
+ border-radius:16px;
+}
+.stat h2{font-family:Orbitron;color:#d8a4ff;font-size:26px}
+.stat p{font-size:12px;color:var(--muted);margin-top:9px}
+
+/* PRODUCTS */
+section.products-section{padding:65px 8% 100px}
+.section-head{text-align:center;margin-bottom:40px}
+.section-head small{color:#d879ff;letter-spacing:3px;font-size:11px}
+.section-head h2{font-family:Orbitron;font-size:35px;margin:15px 0}
+.section-head p{color:var(--muted);font-size:13px}
+.filters{
+ display:flex;justify-content:center;
+ flex-wrap:wrap;gap:10px;margin-bottom:25px;
+}
+.filter{
+ padding:11px 18px;border-radius:30px;
+ background:#171322;border:1px solid #ffffff20;
+ color:#c5b9d5;font-size:12px;
+}
+.filter.active,.filter:hover{background:#9333ea;color:white}
+.search{
+ display:block;width:min(450px,100%);
+ margin:0 auto 35px;padding:15px 20px;
+ background:#151222;border:1px solid #a855f755;
+ border-radius:12px;color:white;outline:none;
+}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.product{
+ background:linear-gradient(145deg,#19152a,#100e19);
+ border:1px solid #ffffff15;border-radius:18px;
+ overflow:hidden;transition:.35s;
+}
+.product:hover{
+ transform:translateY(-10px);
+ border-color:#b66bff;
+ box-shadow:0 15px 40px #9333ea30;
+}
+.product-img{
+ height:175px;display:flex;align-items:center;
+ justify-content:center;font-size:75px;
+ background:radial-gradient(circle,#7526a644,transparent 70%);
+ transition:.4s;
+}
+.product:hover .product-img{transform:scale(1.1)}
+.product-info{padding:20px}
+.product-info small{font-size:10px;color:#c084fc;letter-spacing:1px}
+.product-info h3{font-size:15px;margin:10px 0}
+.product-info p{color:#9991a8;font-size:11px;min-height:30px}
+.price{color:#e5b5ff;font-weight:800;font-size:17px;margin:16px 0}
+.add-btn{
+ width:100%;padding:13px;background:#8b32d5;
+ border:0;border-radius:10px;color:white;font-weight:700;
+ transition:.3s;
+}
+.add-btn:hover{background:#bd4ce9;box-shadow:0 0 20px #a855f766}
+
+/* PROMO */
+.promo{
+ margin:0 8% 90px;padding:55px;
+ border-radius:25px;border:1px solid #a855f755;
+ background:linear-gradient(110deg,#37135d,#171027,#251044);
+ display:flex;align-items:center;justify-content:space-between;
+ gap:25px;
+}
+.promo h2{font-family:Orbitron;font-size:29px;margin:15px 0}
+.promo p{color:#c1b4d4;font-size:13px;line-height:1.8}
+.promo-icon{font-size:90px;animation:logoFloat 4s infinite}
+
+/* FEATURES */
+.features{
+ padding:0 8% 100px;
+ display:grid;grid-template-columns:repeat(3,1fr);gap:20px;
+}
+.feature{
+ padding:30px;background:#ffffff07;
+ border:1px solid #ffffff15;border-radius:18px;
+ transition:.3s;
+}
+.feature:hover{transform:translateY(-7px);border-color:#a855f7}
+.feature span{font-size:35px}
+.feature h3{margin:17px 0 10px}
+.feature p{color:var(--muted);font-size:12px;line-height:1.8}
+
+/* FOOTER */
+footer{
+ padding:45px 8%;border-top:1px solid #ffffff15;
+ display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;
+}
+footer p{font-size:12px;color:var(--muted);line-height:2}
+footer a{color:#d8a4ff;text-decoration:none}
+
+/* CART */
+.cart-overlay{
+ display:none;position:fixed;inset:0;
+ background:#000b;z-index:2000;
+}
+.cart-overlay.open{display:block}
+.cart-panel{
+ position:absolute;right:0;top:0;height:100%;
+ width:min(430px,100%);background:#100e1b;
+ padding:25px;overflow-y:auto;
+ animation:slide .3s;
+}
+@keyframes slide{from{transform:translateX(100%)}to{transform:translateX(0)}}
+.cart-head{display:flex;justify-content:space-between;margin-bottom:30px}
+.close{background:#30213e;color:white;border:0;padding:10px 14px;border-radius:8px}
+.cart-item{
+ display:flex;justify-content:space-between;
+ padding:15px 0;border-bottom:1px solid #ffffff15;
+ gap:10px;
+}
+.cart-item p{font-size:13px}
+.cart-item small{color:#d8a4ff}
+.remove{background:none;border:0;color:#f87171}
+.total{display:flex;justify-content:space-between;padding:25px 0;font-weight:800}
+.checkout{
+ width:100%;padding:16px;border:0;border-radius:12px;
+ background:linear-gradient(100deg,#9333ea,#c026d3);
+ color:white;font-weight:800;
+}
+.empty{text-align:center;color:var(--muted);padding:40px}
+.toast{
+ position:fixed;bottom:25px;left:50%;
+ transform:translate(-50%,100px);
+ padding:15px 25px;background:#8b32d5;
+ border-radius:12px;z-index:5000;transition:.4s;
+}
+.toast.show{transform:translate(-50%,0)}
+.reveal{opacity:0;transform:translateY(30px);transition:.7s}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+@media(max-width:1000px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:700px){
+ body{cursor:auto}
+ #cursor,#ring{display:none}
+ button,a{cursor:pointer}
+ header{padding:0 5%;height:70px}
+ .logo{font-size:17px}
+ nav{
+  display:none;position:absolute;top:70px;left:0;
+  width:100%;padding:25px;background:#100e1b;
+  flex-direction:column;
+ }
+ nav.open{display:flex}
+ .menu-btn{display:block}
+ .hero{
+  padding:120px 6% 50px;grid-template-columns:1fr;text-align:center;
+ }
+ .hero p{margin:auto}
+ .hero-buttons{justify-content:center}
+ .logo-scene{height:360px}
+ .brand-logo{transform:scale(.8)}
+ .logo-ring{width:270px;height:270px}
+ .stats{padding:0 5% 50px;gap:8px}
+ .stat{padding:17px 6px}
+ .stat h2{font-size:18px}
+ .stat p{font-size:10px}
+ section.products-section{padding:50px 5%}
+ .grid{grid-template-columns:repeat(2,1fr);gap:12px}
+ .product-img{height:125px;font-size:55px}
+ .product-info{padding:13px}
+ .product-info h3{font-size:13px}
+ .price{font-size:14px}
+ .add-btn{font-size:11px}
+ .promo{margin:0 5% 65px;padding:30px 20px}
+ .promo h2{font-size:21px}
+ .promo-icon{font-size:50px}
+ .features{padding:0 5% 60px;grid-template-columns:1fr}
+ footer{padding:35px 6%}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+
+<body>
+
+<div id="cursor"></div>
+<div id="ring"></div>
+
+<header>
+ <a class="logo" href="#">NEON<span>TECH.</span></a>
+ <nav id="nav">
+  <a href="#home">Bosh sahifa</a>
+  <a href="#products">Mahsulotlar</a>
+  <a href="#features">Afzalliklar</a>
+  <a href="#contact">Aloqa</a>
+ </nav>
+ <div>
+  <button class="cart-btn" onclick="openCart()">🛒 <span id="count">0</span></button>
+  <button class="menu-btn" onclick="document.getElementById('nav').classList.toggle('open')">☰</button>
+ </div>
+</header>
+
+<section class="hero" id="home">
+ <div class="reveal">
+  <div class="tag">✦ PREMIUM COMPUTER STORE</div>
+  <h1>KELAJAK<br><span class="gradient">SENING</span><br>QO‘LINGDA.</h1>
+  <p>Kompyuteringiz uchun eng kerakli texnikalar, gaming qurilmalar va zamonaviy aksessuarlar. Hammasi bir joyda!</p>
+  <div class="hero-buttons">
+   <a href="#products" class="primary">XARID QILISH ↗</a>
+   <a href="#features" class="secondary">BATAFSIL</a>
+  </div>
+ </div>
+
+ <!-- ANIMATSIYALI NEON TECH LOGO -->
+ <div class="logo-scene reveal" id="logoScene">
+  <div class="logo-aura"></div>
+  <div class="logo-ring"></div>
+  <div class="brand-logo">
+   <div class="logo-core">
+    <div class="logo-symbol">N</div>
+    <div class="logo-name">NEON<span>TECH</span></div>
+    <div class="logo-caption">FUTURE IS HERE</div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<div class="stats reveal">
+ <div class="stat"><h2>50+</h2><p>Mahsulot turlari</p></div>
+ <div class="stat"><h2>24/7</h2><p>Onlayn buyurtma</p></div>
+ <div class="stat"><h2>UZS</h2><p>So‘mdagi narxlar</p></div>
+</div>
+
+<section class="products-section" id="products">
+ <div class="section-head reveal">
+  <small>OUR COLLECTION</small>
+  <h2>TOP <span class="gradient">MAHSULOTLAR</span></h2>
+  <p>Kompyutering uchun kerakli barcha qurilmalar</p>
+ </div>
+
+ <div class="filters" id="filters">
+  <button class="filter active" data-cat="all">Hammasi</button>
+  <button class="filter" data-cat="pc">Komponentlar</button>
+  <button class="filter" data-cat="gaming">Gaming</button>
+  <button class="filter" data-cat="accessory">Aksessuarlar</button>
+  <button class="filter" data-cat="office">Ofis</button>
+ </div>
+
+ <input class="search" id="search" placeholder="🔍 Mahsulot qidirish...">
+ <div class="grid" id="grid"></div>
+</section>
+
+<section class="promo reveal">
+ <div>
+  <small style="color:#e9a5ff;letter-spacing:3px">NEON TECH COLLECTION</small>
+  <h2>SETUP'INGNI<br><span class="gradient">YANGILASH VAQTI!</span></h2>
+  <p>Yangi qurilmalar bilan kompyutering imkoniyatlarini kengaytir.</p>
+  <br><a href="#products" class="primary">KATALOGGA O‘TISH →</a>
+ </div>
+ <div class="promo-icon">🎮</div>
+</section>
+
+<section class="features" id="features">
+ <div class="feature reveal"><span>🚀</span><h3>Tezkor xizmat</h3><p>Buyurtmalarni qulay tarzda rasmiylashtirish imkoniyati.</p></div>
+ <div class="feature reveal"><span>💎</span><h3>Sifatli mahsulotlar</h3><p>Kompyuter uchun kerakli texnika va aksessuarlar.</p></div>
+ <div class="feature reveal"><span>💬</span><h3>Telegram aloqa</h3><p>Savollar va buyurtmalarni Telegram orqali yuborish.</p></div>
+</section>
+
+<footer id="contact">
+ <div><a class="logo" href="#">NEON<span>TECH.</span></a><p>Technology is the future.</p></div>
+ <div><h3>Aloqa</h3><p>Telegram orqali buyurtma.</p><a href="https://t.me/" target="_blank">Telegram ↗</a></div>
+ <div><h3>Ma'lumot</h3><p>© 2026 NEON TECH</p><p>Barcha huquqlar himoyalangan.</p></div>
+</footer>
+
+<div class="cart-overlay" id="cart">
+ <div class="cart-panel">
+  <div class="cart-head"><h2>🛒 Savatcha</h2><button class="close" onclick="closeCart()">✕</button></div>
+  <div id="cartItems"></div>
+  <div class="total"><span>Jami:</span><span id="total">0 so‘m</span></div>
+  <button class="checkout" onclick="checkout()">TELEGRAM ORQALI BUYURTMA ↗</button>
+ </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// PRODUCTS
+const products=[
+{id:1,name:"AMD Ryzen 5 Processor",cat:"pc",icon:"⚙️",price:2300000,desc:"Zamonaviy protsessor"},
+{id:2,name:"Gaming Videokarta",cat:"pc",icon:"🎮",price:4900000,desc:"Kuchli grafik imkoniyatlari"},
+{id:3,name:"DDR4 RAM 8GB",cat:"pc",icon:"💾",price:889000,desc:"Operativ xotira"},
+{id:4,name:"SSD NVMe 512GB",cat:"pc",icon:"💿",price:1326000,desc:"Tezkor xotira qurilmasi"},
+{id:5,name:"Gaming Monitor 27",cat:"gaming",icon:"🖥️",price:1620000,desc:"IPS Full HD monitor"},
+{id:6,name:"RGB Gaming Keyboard",cat:"gaming",icon:"⌨️",price:350000,desc:"RGB yoritishli klaviatura"},
+{id:7,name:"Gaming Mouse",cat:"gaming",icon:"🖱️",price:160000,desc:"Gaming sichqoncha"},
+{id:8,name:"Gaming Headset",cat:"gaming",icon:"🎧",price:280000,desc:"Mikrofonli quloqchin"},
+{id:9,name:"PC Case RGB",cat:"pc",icon:"🖥️",price:638000,desc:"Kompyuter korpusi"},
+{id:10,name:"Power Supply 750W",cat:"pc",icon:"🔌",price:570000,desc:"Quvvat bloki"},
+{id:11,name:"Web Camera HD",cat:"office",icon:"📷",price:250000,desc:"Videoaloqa uchun"},
+{id:12,name:"Office Mouse",cat:"office",icon:"🖱️",price:67000,desc:"Oddiy sichqoncha"},
+{id:13,name:"Gaming Mouse Pad",cat:"accessory",icon:"🟪",price:120000,desc:"Katta mouse pad"},
+{id:14,name:"USB Flash 64GB",cat:"accessory",icon:"💽",price:90000,desc:"Ma'lumot saqlash"},
+{id:15,name:"CPU Cooler",cat:"pc",icon:"❄️",price:169000,desc:"Protsessor sovutgichi"},
+{id:16,name:"Wi-Fi Adapter",cat:"accessory",icon:"📡",price:140000,desc:"Simsiz internet"}
+];
+
+const money=n=>n.toLocaleString("uz-UZ")+" so‘m";
+let cartItems=[];
+let category="all";
+
+function render(){
+ const q=document.getElementById("search").value.toLowerCase();
+ const list=products.filter(p=>
+ (category==="all"||p.cat===category)&&p.name.toLowerCase().includes(q)
+ );
+ document.getElementById("grid").innerHTML=list.length?list.map(p=>`
+ <article class="product">
+  <div class="product-img">${p.icon}</div>
+  <div class="product-info">
+   <small>NEON TECH / PRODUCT</small>
+   <h3>${p.name}</h3>
+   <p>${p.desc}</p>
+   <div class="price">${money(p.price)}</div>
+   <button class="add-btn" onclick="add(${p.id})">+ SAVATCHAGA</button>
+  </div>
+ </article>`).join(""):'<p style="grid-column:1/-1;text-align:center;padding:40px">Mahsulot topilmadi</p>';
+}
+document.getElementById("search").addEventListener("input",render);
+document.getElementById("filters").addEventListener("click",e=>{
+ if(!e.target.matches("button"))return;
+ document.querySelectorAll(".filter").forEach(b=>b.classList.remove("active"));
+ e.target.classList.add("active");
+ category=e.target.dataset.cat;
+ render();
+});
+
+function add(id){
+ const p=products.find(x=>x.id===id);
+ const old=cartItems.find(x=>x.id===id);
+ if(old)old.qty++;
+ else cartItems.push({...p,qty:1});
+ updateCart();
+ toast("✓ Savatchaga qo‘shildi!");
+}
+function removeItem(id){
+ cartItems=cartItems.filter(x=>x.id!==id);
+ updateCart();
+}
+function updateCart(){
+ document.getElementById("count").textContent=cartItems.reduce((s,p)=>s+p.qty,0);
+ document.getElementById("cartItems").innerHTML=cartItems.length?
+ cartItems.map(p=>`
+ <div class="cart-item">
+  <div><p>${p.icon} ${p.name}</p><small>${p.qty} × ${money(p.price)}</small></div>
+  <button class="remove" onclick="removeItem(${p.id})">✕</button>
+ </div>`).join(""):'<div class="empty">Savatcha hozircha bo‘sh 🛒</div>';
+ document.getElementById("total").textContent=money(cartItems.reduce((s,p)=>s+p.price*p.qty,0));
+}
+function openCart(){document.getElementById("cart").classList.add("open")}
+function closeCart(){document.getElementById("cart").classList.remove("open")}
+document.getElementById("cart").addEventListener("click",e=>{if(e.target.id==="cart")closeCart()});
+
+function checkout(){
+ if(!cartItems.length){toast("Avval mahsulot tanlang!");return}
+ const sum=cartItems.reduce((s,p)=>s+p.price*p.qty,0);
+ let msg="NEON TECH BUYURTMA\n\n";
+ cartItems.forEach(p=>msg+=`${p.name} | ${p.qty} dona | ${money(p.price*p.qty)}\n`);
+ msg+=`\nJami: ${money(sum)}\nBuyurtmani tasdiqlashni xohlayman.`;
+ window.open("https://t.me/share/url?url=&text="+encodeURIComponent(msg),"_blank");
+}
+let toastTimer;
+function toast(msg){
+ const t=document.getElementById("toast");
+ t.textContent=msg;t.classList.add("show");
+ clearTimeout(toastTimer);
+ toastTimer=setTimeout(()=>t.classList.remove("show"),2300);
+}
+
+// CUSTOM CURSOR
+const cursor=document.getElementById("cursor");
+const ring=document.getElementById("ring");
+let mx=0,my=0,rx=0,ry=0;
+
+document.addEventListener("mousemove",e=>{
+ mx=e.clientX;my=e.clientY;
+ cursor.style.left=mx+"px";
+ cursor.style.top=my+"px";
+ if(Math.random()>.78){
+  const dot=document.createElement("div");
+  dot.className="trail";
+  dot.style.left=mx+"px";dot.style.top=my+"px";
+  document.body.appendChild(dot);
+  setTimeout(()=>dot.remove(),700);
+ }
+});
+function cursorLoop(){
+ rx+=(mx-rx)*.17;ry+=(my-ry)*.17;
+ ring.style.left=rx+"px";ring.style.top=ry+"px";
+ requestAnimationFrame(cursorLoop);
+}
+cursorLoop();
+document.addEventListener("mouseover",e=>{
+ document.body.classList.toggle("hovering",!!e.target.closest("a,button,.product"));
+});
+
+// LOGO EXPLOSION EFFECT
+const scene=document.getElementById("logoScene");
+const particleColors=["#e879f9","#c084fc","#a855f7","#ffffff","#9333ea"];
+
+for(let i=0;i<24;i++){
+ const p=document.createElement("div");
+ p.className="particle";
+ p.style.background=particleColors[i%particleColors.length];
+ p.style.left=(50+(Math.random()-.5)*35)+"%";
+ p.style.top=(50+(Math.random()-.5)*35)+"%";
+ scene.appendChild(p);
+}
+
+let exploded=false;
+function explodeLogo(){
+ if(exploded)return;
+ exploded=true;
+ scene.classList.add("explode");
+ scene.querySelectorAll(".particle").forEach((p,i)=>{
+  const angle=(i/24)*Math.PI*2;
+  const distance=100+Math.random()*100;
+  const x=Math.cos(angle)*distance;
+  const y=Math.sin(angle)*distance;
+  p.style.transform=`translate(${x}px,${y}px) rotate(${Math.random()*240}deg) scale(${.7+Math.random()})`;
+ });
+}
+function restoreLogo(){
+ if(!exploded)return;
+ exploded=false;
+ scene.classList.remove("explode");
+ scene.querySelectorAll(".particle").forEach(p=>{
+  p.style.transform="translate(0,0) scale(0)";
+ });
+}
+
+// Desktop: kursor logotipga yaqinlashsa yoyiladi
+document.addEventListener("mousemove",e=>{
+ if(window.innerWidth<=700)return;
+ const r=scene.getBoundingClientRect();
+ const cx=r.left+r.width/2;
+ const cy=r.top+r.height/2;
+ const distance=Math.hypot(e.clientX-cx,e.clientY-cy);
+ if(distance<190)explodeLogo();
+ else restoreLogo();
+});
+scene.addEventListener("mouseleave",restoreLogo);
+
+// SCROLL ANIMATION
+const observer=new IntersectionObserver(entries=>{
+ entries.forEach(e=>{
+  if(e.isIntersecting){
+   e.target.classList.add("visible");
+   observer.unobserve(e.target);
+  }
+ });
+},{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+
+render();
+updateCart();
+</script>
+</body>
+</html>
